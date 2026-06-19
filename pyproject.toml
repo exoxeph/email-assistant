@@ -1,0 +1,18 @@
+[project]
+name = "email-generation-assistant"
+version = "0.1.0"
+description = "Email Generation Assistant - baseline and advanced email-generation strategies with a Streamlit UI and standard LLM provider support."
+authors = [{ name = "mannafee", email = "mannafee@gmail.com" }]
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "streamlit (>=1.40,<2.0)",
+    "python-dotenv (>=1.0,<2.0)",
+    "pydantic (>=2.7,<3.0)",
+    "requests (>=2.31,<3.0)",
+]
+
+[tool.poetry]
+# Application, not an installable library: code lives under src/ and is run via
+# `poetry run streamlit run app.py`, so Poetry should not try to package it.
+package-mode = false

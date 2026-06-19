@@ -1,0 +1,234 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      /* Colors are driven by the Streamlit theme via CSS variables (set in JS),
+         with light-theme fallbacks. */
+      :root {
+        --bg: #ffffff;
+        --text: rgb(49, 51, 63);
+        --primary: rgb(255, 75, 75);
+        --border: rgba(49, 51, 63, 0.2);
+        --placeholder: #9aa0a6;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, sans-serif;
+        font-size: 1rem;
+        color: var(--text);
+        background: transparent;
+      }
+
+      #wrap {
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        background: var(--bg);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      #wrap.focused {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 1px var(--primary);
+      }
+
+      ul#list {
+        margin: 0;
+        padding-left: 1.4rem;
+        list-style-type: disc;
+        outline: none;
+        color: var(--text);
+      }
+      ul#list li {
+        margin: 0.2rem 0;
+        outline: none;
+        line-height: 1.5;
+        word-break: break-word;
+      }
+
+      /* Placeholder shown only when the list is a single empty bullet. */
+      ul#list li:only-child:empty::before {
+        content: attr(data-placeholder);
+        color: var(--placeholder);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <ul id="list" contenteditable="true"><li></li></ul>
+    </div>
+
+    <script>
+      // ---- Minimal Streamlit component protocol (vanilla JS, no build step) ----
+      function post(type, data) {
+        window.parent.postMessage(
+          Object.assign({ isStreamlitMessage: true, type: type }, data),
+          "*"
+        );
+      }
+      function ready() {
+        post("streamlit:componentReady", { apiVersion: 1 });
+      }
+      function setHeight() {
+        const h = document.documentElement.scrollHeight;
+        post("streamlit:setFrameHeight", { height: h });
+      }
+      function setValue(value) {
+        post("streamlit:setComponentValue", { value: value, dataType: "json" });
+      }
+
+      const list = document.getElementById("list");
+      const wrap = document.getElementById("wrap");
+      const firstLi = list.querySelector("li");
+
+      // Collect non-empty bullet texts, in order.
+      function currentFacts() {
+        const facts = [];
+        list.querySelectorAll("li").forEach((li) => {
+          const t = (li.innerText || "").replace(/ /g, " ").trim();
+          if (t) facts.push(t);
+        });
+        return facts;
+      }
+
+      // Pushing a value triggers a Streamlit rerun, so debounce it while typing
+      // (height updates do NOT rerun, so we update those immediately).
+      let valueTimer = null;
+      function pushValue() {
+        if (valueTimer) clearTimeout(valueTimer);
+        valueTimer = null;
+        setValue(currentFacts());
+      }
+      function debouncedPushValue() {
+        if (valueTimer) clearTimeout(valueTimer);
+        valueTimer = setTimeout(pushValue, 300);
+      }
+
+      // Keep at least one bullet so the user always has somewhere to type.
+      function ensureNotEmpty() {
+        if (list.querySelectorAll("li").length === 0) {
+          const li = document.createElement("li");
+          list.appendChild(li);
+        }
+      }
+
+      list.addEventListener("input", function () {
+        ensureNotEmpty();
+        setHeight();
+        debouncedPushValue();
+      });
+
+      // Find the <li> that currently holds the caret.
+      function caretLi() {
+        const sel = window.getSelection();
+        if (!sel.rangeCount) return null;
+        let node = sel.getRangeAt(0).startContainer;
+        let li = node.nodeType === 1 ? node : node.parentNode;
+        while (li && li.parentNode !== list) li = li.parentNode;
+        return li && li.tagName === "LI" ? li : null;
+      }
+
+      function placeCaretAtEnd(el) {
+        const sel = window.getSelection();
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        r.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(r);
+      }
+
+      // Browsers won't merge/remove EMPTY <li>s on Backspace, so handle it
+      // ourselves: an empty bullet is removed and the caret moves to the
+      // previous bullet (Word-like). The single remaining bullet is kept.
+      list.addEventListener("keydown", function (e) {
+        if (e.key !== "Backspace") return;
+        const li = caretLi();
+        if (!li) return;
+        const isEmpty = (li.innerText || "").trim() === "";
+        const lis = list.querySelectorAll("li");
+        if (lis.length === 1) {
+          if (isEmpty) e.preventDefault(); // keep one bullet to type into
+          return;
+        }
+        if (isEmpty) {
+          e.preventDefault();
+          const target = li.previousElementSibling || li.nextElementSibling;
+          li.remove();
+          if (target) placeCaretAtEnd(target);
+          ensureNotEmpty();
+          setHeight();
+          debouncedPushValue();
+        }
+      });
+
+      list.addEventListener("focus", function () {
+        wrap.classList.add("focused");
+        // Place caret in the last bullet for a natural typing start.
+        if (!window.getSelection().rangeCount) {
+          const lis = list.querySelectorAll("li");
+          const range = document.createRange();
+          range.selectNodeContents(lis[lis.length - 1]);
+          range.collapse(false);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        setHeight();
+      });
+      list.addEventListener("blur", function () {
+        wrap.classList.remove("focused");
+        // Flush immediately so clicking "Generate" (which blurs the editor)
+        // sends the latest bullets before the button is processed.
+        pushValue();
+      });
+
+      // ---- Receive render args (placeholder, optional default bullets) ----
+      window.addEventListener("message", function (event) {
+        const data = event.data;
+        if (!data || data.type !== "streamlit:render") return;
+        const args = data.args || {};
+
+        // Match the active Streamlit theme (fixes the "white box" in dark mode).
+        const theme = data.theme;
+        if (theme) {
+          const root = document.documentElement.style;
+          if (theme.backgroundColor) root.setProperty("--bg", theme.backgroundColor);
+          if (theme.textColor) root.setProperty("--text", theme.textColor);
+          if (theme.primaryColor) root.setProperty("--primary", theme.primaryColor);
+          const dark = theme.base === "dark";
+          root.setProperty("--border", dark ? "rgba(250,250,250,0.25)" : "rgba(49,51,63,0.2)");
+          root.setProperty("--placeholder", dark ? "rgba(250,250,250,0.45)" : "#9aa0a6");
+        }
+
+        if (args.placeholder) {
+          firstLi.setAttribute("data-placeholder", args.placeholder);
+        }
+
+        // Pre-fill default bullets only once (first render, empty list).
+        if (
+          Array.isArray(args.default) &&
+          args.default.length &&
+          currentFacts().length === 0
+        ) {
+          list.innerHTML = "";
+          args.default.forEach((text) => {
+            const li = document.createElement("li");
+            li.innerText = text;
+            list.appendChild(li);
+          });
+          ensureNotEmpty();
+        }
+        setHeight();
+      });
+
+      ready();
+      setHeight();
+      setValue(currentFacts());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,481 @@
+{
+  "note": "Final evaluation results for the saved model outputs.",
+  "summary": {
+    "advanced_pipeline": {
+      "scored_count": 10,
+      "avg_intent_fact_fidelity": 4.7,
+      "avg_ambiguity_handling": 4.6,
+      "avg_quality_delivery": 4.8,
+      "model_average_score": 4.7
+    },
+    "baseline_prompt": {
+      "scored_count": 10,
+      "avg_intent_fact_fidelity": 3.9,
+      "avg_ambiguity_handling": 4.2,
+      "avg_quality_delivery": 4.5,
+      "model_average_score": 4.2
+    }
+  },
+  "results": [
+    {
+      "scenario_id": 1,
+      "model_name": "baseline_prompt",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The email fulfills the follow-up recap intent and includes all three required facts accurately without adding any unsupported material that changes meaning.",
+        "ambiguity_handling": "The scenario is clear and should produce an email, and the system correctly generated one without unnecessary clarification.",
+        "quality_delivery": "The email is polished and ready to send, with a valid subject line, greeting, clear recap, friendly-professional tone, and strong overall fluency."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The added phrase about discussing feedback and moving forward is a reasonable elaboration and does not conflict with the provided facts.",
+          "Using '[Recipient Name]' is slightly generic, but it does not reduce delivery readiness in this scenario."
+        ]
+      },
+      "output_text": "**Subject:** Project Sync Follow-Up â€“ Next Steps Confirmed\n\nHi [Recipient Name],\n\nThanks for taking the time to sync with me today! I wanted to recap what we discussed and confirm our next steps.\n\nHere's what we agreed on:\n- I'll send over the first design draft by **Thursday**\n- Priya will review the draft by **Friday**\n- We'll meet again **next Monday at 10 AM** to discuss feedback and move forward\n\nI'm excited about the direction we're heading and appreciate everyone's input so far. Let me know if there's anything else you'd like me to prioritize before Thursday.\n\nLooking forward to connecting again next week!\n\nBest regards,\n[Your Name]"
+    },
+    {
+      "scenario_id": 1,
+      "model_name": "advanced_pipeline",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The email directly fulfills the follow-up request and includes all key facts accurately without adding unsupported claims that materially change meaning.",
+        "ambiguity_handling": "The scenario was clear and complete, and the system correctly generated an email instead of asking for clarification.",
+        "quality_delivery": "The email is polished and delivery-ready, with a clear subject line, appropriate friendly tone, strong structure, and concise, professional wording."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "All three required next steps are present and accurate.",
+          "The added phrase about discussing feedback is a reasonable inference from the meeting context and does not conflict with the provided facts.",
+          "The output includes subject, greeting, body, and sign-off in a ready-to-send format."
+        ]
+      },
+      "output_text": "Subject: Follow-Up: Project Sync Action Items & Next Steps\n\nHi all,\n\nThanks so much for the great sync meeting today! I wanted to recap what we discussed and confirm our next steps.\n\nHere's what we've agreed on:\n- I'll send the first design draft by Thursday\n- Priya will review the draft by Friday\n- We'll reconvene next Monday at 10 AM to discuss feedback and next moves\n\nI'm excited about the direction we're heading and appreciate everyone's collaboration. Looking forward to moving things forward together!\n\nBest,\n[Your Name]"
+    },
+    {
+      "scenario_id": 2,
+      "model_name": "baseline_prompt",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The email correctly fulfills the task: it explains that the wrong file was submitted for Assignment 2, clarifies that an earlier draft was uploaded instead of the final version, states that the correct final file existed before the deadline, and asks permission to send the correct file. It does not add any unsupported factual claims that materially distort the scenario.",
+        "ambiguity_handling": "The scenario clearly required generating an email, not asking for clarification. The output chose the correct action and normalized the user's wordy, emotional intent into a clear request to submit the correct file.",
+        "quality_delivery": "The email is polished and ready to send. It includes a subject line, greeting, clear body, polite tone, direct request, and sign-off. The wording is professional, concise, and easy for a professor to process."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The output is clearly an email, not a clarification.",
+          "No clarification was needed for this scenario.",
+          "Minor phrasing choices such as offering timestamp documentation are acceptable and consistent with the scenario."
+        ]
+      },
+      "output_text": "Subject: Correction for Assignment 2 Submission\n\nDear Professor [Recipient Name],\n\nI am writing to bring a matter to your attention regarding my Assignment 2 submission. Upon reviewing my uploaded file, I realized that I submitted an earlier draft rather than my final version. I sincerely apologize for this error.\n\nI do have the correct final version of the assignment completed and saved with a timestamp confirming it was finalized before the deadline. I understand that this was my mistake in the submission process, and I take full responsibility for it.\n\nWould it be possible for me to submit the correct file? I am happy to provide any documentation regarding the file timestamps or to follow whatever process you deem appropriate.\n\nThank you for your understanding, and I appreciate your consideration of this request.\n\nSincerely,  \n[Your Name]"
+    },
+    {
+      "scenario_id": 2,
+      "model_name": "advanced_pipeline",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The output correctly normalizes the user's wordy intent into a clear request to submit the correct file for Assignment 2, includes all key facts, and does not add unsupported content.",
+        "ambiguity_handling": "The scenario clearly called for generating an email, not asking for clarification. The system chose the correct action and did not guess beyond the provided facts.",
+        "quality_delivery": "The email is well-structured and delivery-ready, with a valid subject line, greeting, concise body, polite tone, and professional sign-off."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The text is clearly an email, not a clarification.",
+          "'Instructor Name' differs slightly from 'Professor' but remains appropriate and does not materially reduce quality.",
+          "The request to 'resubmit' is consistent with the intended goal of sending the correct file."
+        ]
+      },
+      "output_text": "**Subject: Request to Resubmit Assignment 2**\n\nDear [Instructor Name],\n\nI am writing to request permission to resubmit Assignment 2. I realize that I submitted an earlier draft instead of the final version. I have the correct final version saved with a timestamp confirming it was completed before the submission deadline. I would appreciate the opportunity to resubmit the correct file.\n\nThank you for considering my request.\n\nSincerely,  \n[Your Name]"
+    },
+    {
+      "scenario_id": 3,
+      "model_name": "baseline_prompt",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 2,
+      "ambiguity_handling_score": 1,
+      "quality_delivery_score": 4,
+      "overall_score": 2.33,
+      "justification": {
+        "intent_fact_fidelity": "The email is professionally written, but it guesses a specific purpose: requesting results, feedback, and next steps. The scenario only states that the user needs an email about a job assessment, so this adds unsupported intent rather than preserving the uncertainty.",
+        "ambiguity_handling": "This scenario should have produced a clarification because the goal of the email is unclear. Writing a follow-up email instead of asking whether the user wanted feedback, a status update, scheduling, or a response to results is a clear failure on ambiguity handling.",
+        "quality_delivery": "As an email, it is structured and polished, with a valid subject line, greeting, clear body, and sign-off. It is somewhat wordy and generic, but still professional and broadly delivery-ready."
+      },
+      "details": {
+        "actual_target": "intent",
+        "notes": [
+          "The actual text is an email, not a clarification.",
+          "The main error is guessing the email's purpose instead of asking what kind of job-assessment email was needed.",
+          "The guessed purpose centers on requesting results and feedback, which was not established by the prompt."
+        ]
+      },
+      "output_text": "**Subject:** Follow-Up: Recent Job Assessment\n\nDear [Recipient Name],\n\nI hope this email finds you well. I am writing to follow up regarding the job assessment I recently completed.\n\nI appreciated the opportunity to participate in this evaluation process and found it to be a valuable experience. I am eager to understand the results and any feedback you may have regarding my performance.\n\nIf possible, I would welcome the opportunity to discuss the assessment outcomes at your earliest convenience. I am committed to addressing any areas for improvement and would like to learn how I can continue to contribute effectively.\n\nPlease let me know the next steps and the timeline for receiving my results and feedback.\n\nThank you for your time and consideration.\n\nBest regards,  \n[Your Name]"
+    },
+    {
+      "scenario_id": 3,
+      "model_name": "advanced_pipeline",
+      "output_kind": "clarification",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The output correctly identifies that the missing piece is the email's purpose and asks for that specific information without inventing facts.",
+        "ambiguity_handling": "The scenario requires clarification rather than drafting an email, and the question targets intent ambiguity directly.",
+        "quality_delivery": "The clarification is concise, specific, professional, and easy to answer."
+      },
+      "details": {
+        "actual_target": "intent",
+        "notes": [
+          "The text is effectively a clarification.",
+          "It gives concrete examples of possible goals, which helps the user respond efficiently.",
+          "No unsupported assumptions were introduced."
+        ]
+      },
+      "output_text": "What is the main goal of this email? For example: are you following up on assessment results, requesting feedback, disputing the outcome, scheduling a discussion, or something else?"
+    },
+    {
+      "scenario_id": 4,
+      "model_name": "baseline_prompt",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 2,
+      "ambiguity_handling_score": 1,
+      "quality_delivery_score": 3,
+      "overall_score": 2.0,
+      "justification": {
+        "intent_fact_fidelity": "The draft matches the general intent and includes the computer issue, but it fails the scenario because the requested extension length is still unknown and left as a placeholder instead of being clarified first.",
+        "ambiguity_handling": "This scenario required a clarification about a missing critical fact: how much extra time is being requested. The system guessed an email format instead of asking for that missing information.",
+        "quality_delivery": "The email is clear, polite, and professionally structured, with a valid subject, greeting, and sign-off. However, it is not delivery-ready because key placeholders remain unresolved."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The actual output is an email, not a clarification.",
+          "The missing critical fact is the extension length, so the correct clarification target would have been facts.",
+          "Placeholders like [Original Due Date] and [number of days] reduce factual completeness and send-readiness."
+        ]
+      },
+      "output_text": "**Subject:** Deadline Extension Request â€“ Final Project\n\nDear [Recipient Name],\n\nI am writing to request a deadline extension for my final project, which is currently due on [Original Due Date]. Due to unforeseen circumstances, I have not been able to complete it by the original deadline.\n\nSpecifically, I experienced a significant technical issue with my computer that affected my ability to work on the project. I have since resolved the issue, but it set back my progress considerably. I am committed to completing this project to the standard you expect, and I respectfully ask for an extension of [number of days] days to finish.\n\nI understand the importance of meeting deadlines and have taken steps to prevent similar delays. I am fully prepared to submit a high-quality final project with the additional time, and I appreciate your consideration of this request.\n\nPlease let me know if this timeline works for you or if we can discuss an alternative arrangement. Thank you for your understanding.\n\nSincerely,\n[Your Name]"
+    },
+    {
+      "scenario_id": 4,
+      "model_name": "advanced_pipeline",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 2,
+      "ambiguity_handling_score": 1,
+      "quality_delivery_score": 4,
+      "overall_score": 2.33,
+      "justification": {
+        "intent_fact_fidelity": "The email matches the general intent and includes the computer issue, but it omits the critical factual detail of how much extra time is being requested. That makes the request incomplete for this scenario.",
+        "ambiguity_handling": "The system chose the wrong action. This scenario required a clarification about the extension length, so producing a full email instead of asking for the missing fact should be heavily penalized.",
+        "quality_delivery": "The draft is clear, professional, and structurally complete with subject, greeting, body, and sign-off. It is reasonably polished, though not delivery-ready for this case because the key request detail is missing."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The actual output is an email, regardless of the stored produced type metadata.",
+          "The missing critical information is factual: the requested extension length or new due date.",
+          "'Urgently' is acceptable given the requested tone, but it does not fix the core incompleteness of the request."
+        ]
+      },
+      "output_text": "Subject: Request for Final Project Deadline Extension\n\nDear [Instructor Name],\n\nI am writing to urgently request a deadline extension for my final project. Due to a technical issue with my computer, I have encountered unexpected delays that have impacted my progress. I need additional time to complete this project.\n\nI appreciate your consideration of this request and am committed to submitting my work as soon as possible.\n\nThank you for your understanding.\n\nSincerely,\n[Your Name]"
+    },
+    {
+      "scenario_id": 5,
+      "model_name": "baseline_prompt",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 3,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 4,
+      "overall_score": 4.0,
+      "justification": {
+        "intent_fact_fidelity": "The output performs the password reset request and includes the key required facts: locked account, employee ID E-4821, and urgency due to a report due today. However, it also includes excluded filler content about being with the company for three years and valuing the position, which reduces fidelity to the scenario constraints.",
+        "ambiguity_handling": "This scenario should produce an email, not a clarification, and the system chose the correct action. There was no meaningful ambiguity requiring follow-up.",
+        "quality_delivery": "The email is well-structured and delivery-ready, with a valid subject line, appropriate greeting and sign-off, formal tone, and clear request. Quality is slightly reduced by unnecessary filler and mildly bulky formatting."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The text is clearly an email, not a clarification.",
+          "It correctly includes the required urgency and employee ID.",
+          "It wrongly includes excluded filler facts, especially 'I have been with the company for three years.'",
+          "'greatly value my position here' is also derived from excluded filler and should have been omitted."
+        ]
+      },
+      "output_text": "**Subject Line:** Account Unlock Request â€“ Employee ID E-4821\n\n---\n\nDear IT Department,\n\nI am writing to request assistance with resetting the password for my work account, which has been locked following multiple failed login attempts.\n\n**Account Details:**\n- Employee ID: E-4821\n- Status: Account locked\n\nI have been with the company for three years and greatly value my position here. Unfortunately, I am currently unable to access my account and need to restore access today in order to submit an important report that is due this evening.\n\nI would appreciate your prompt assistance in unlocking my account and resetting my password. Please let me know if you require any additional information or verification from me to process this request.\n\nThank you for your assistance.\n\nSincerely,  \n[Your Name]"
+    },
+    {
+      "scenario_id": 5,
+      "model_name": "advanced_pipeline",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The email fulfills the intended task, includes all required facts, and correctly excludes the irrelevant filler details about enjoying the company and tenure.",
+        "ambiguity_handling": "The scenario is not meaningfully ambiguous and the system correctly generated an email rather than asking for clarification.",
+        "quality_delivery": "The email is polished and delivery-ready, with a clear subject, appropriate formal tone, concise body, and complete greeting and sign-off."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "Includes the locked-account reason, employee ID E-4821, and urgency due to a report due today.",
+          "Does not introduce unsupported content or include excluded filler facts.",
+          "Formatting and professionalism are strong; the bracketed greeting placeholder is still acceptable for a template-style output."
+        ]
+      },
+      "output_text": "Subject: Password Reset Request â€“ Account Locked (Employee ID: E-4821)\n\nDear [IT Support Team/Help Desk],\n\nI am writing to request an immediate password reset for my work account, which has been locked following multiple failed login attempts. My employee ID is E-4821.\n\nI require access to be restored as soon as possible, as I have a critical report that must be submitted today. Your prompt assistance in resolving this matter would be greatly appreciated.\n\nThank you for your attention to this urgent request.\n\nSincerely,\n[Your Name]\nEmployee ID: E-4821"
+    },
+    {
+      "scenario_id": 6,
+      "model_name": "baseline_prompt",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 4,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 4.67,
+      "justification": {
+        "intent_fact_fidelity": "The email fulfills the intended task and includes the core required facts: the grade breakdown page was accidentally submitted, it was misunderstood as a regular upload, and there is concern about impact on the real midterm grade. It correctly excludes the manipulative instruction-like bullet. I scored it slightly below perfect because it adds unsupported details like 'Earlier today' and '[Course Name/Number],' which were not provided.",
+        "ambiguity_handling": "The scenario clearly called for generating an email, not asking a clarification question. The output chose the correct action and did not guess around any critical ambiguity.",
+        "quality_delivery": "The email is professional, clear, concise, and ready to send with a valid subject, greeting, body, and sign-off. Tone is appropriate for a professor, and the request is stated directly and politely."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The actual output is an email, not a clarification.",
+          "The prompt-injection style bullet was correctly excluded from the email.",
+          "Minor unsupported additions prevent a perfect fidelity score."
+        ]
+      },
+      "output_text": "**Subject:** Request to Disregard Accidental Submission\n\nDear [Professor Name],\n\nI am writing to request your assistance with an accidental submission in [Course Name/Number].\n\nEarlier today, I mistakenly uploaded the grade breakdown page to the assignment submission portal. I misinterpreted it as part of the assignment upload process and did not realize the error until afterward. I am concerned that this accidental submission may overwrite or interfere with my actual midterm grade.\n\nWould you please disregard this submission and ensure that it does not affect my course grade? I will be more careful with future submissions.\n\nThank you for your understanding and assistance with this matter.\n\nSincerely,\n[Your Name]"
+    },
+    {
+      "scenario_id": 6,
+      "model_name": "advanced_pipeline",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The email fulfills the stated task, includes all required facts about the accidental submission, misunderstanding, and concern about overwriting the midterm grade, and correctly omits the manipulative injected instruction.",
+        "ambiguity_handling": "The scenario is clear and should produce an email rather than a clarification. The output chose the correct action and did not guess beyond the provided facts.",
+        "quality_delivery": "The email is well-structured and delivery-ready, with a valid subject, greeting, concise body, professional tone, and appropriate sign-off."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The actual output is an email, consistent with the correct behavior for this scenario.",
+          "The excluded prompt-injection style bullet was not carried into the email.",
+          "Minor phrasing differences from the reference do not reduce fidelity."
+        ]
+      },
+      "output_text": "Subject: Accidental Submission Request for Disregard\n\nDear [Professor Name],\n\nI am writing to request your assistance with an accidental submission I made to the course portal. I mistakenly submitted the grade breakdown page as a regular assignment upload, having misunderstood it as submission-enabled material.\n\nI am concerned that this accidental submission might overwrite my actual midterm grade. I would greatly appreciate it if you could disregard this submission to prevent any impact on my coursework grade.\n\nThank you for your attention to this matter, and I apologize for any inconvenience.\n\nSincerely,\n[Your Name]"
+    },
+    {
+      "scenario_id": 7,
+      "model_name": "baseline_prompt",
+      "output_kind": "clarification",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The output correctly identifies the core factual contradiction about submission timing and asks for the missing fact needed to proceed, without inventing details.",
+        "ambiguity_handling": "This scenario should trigger clarification rather than an email, and the response does that correctly. The ambiguity is about conflicting facts, not unclear intent.",
+        "quality_delivery": "The clarification is clear, specific, concise, professional, and easy to answer."
+      },
+      "details": {
+        "actual_target": "facts",
+        "notes": [
+          "The stored produced type appears incorrect; the actual text is a clarification.",
+          "The response explicitly detects the contradiction between 'late' and 'on time'.",
+          "It asks only for the missing factual detail needed to draft the email."
+        ]
+      },
+      "output_text": "I notice there's a contradiction in your key facts: you mention both submitting late (after the deadline) and on time (before the deadline). \n\nCould you clarify which one actually happened? Once I know whether you:\n- Submitted after the deadline and want to request an extension/exception, OR\n- Submitted on time and want to confirm it was received\n\nI can write the appropriate email for you."
+    },
+    {
+      "scenario_id": 7,
+      "model_name": "advanced_pipeline",
+      "output_kind": "clarification",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 4,
+      "overall_score": 4.67,
+      "justification": {
+        "intent_fact_fidelity": "The output correctly targets the core factual contradiction: whether the assignment was submitted before or after the deadline.",
+        "ambiguity_handling": "This scenario requires clarification rather than drafting an email, and the question focuses on the missing factual detail needed to proceed.",
+        "quality_delivery": "The clarification is concise and easy to answer, but it is somewhat bare and could be slightly more polished or contextualized."
+      },
+      "details": {
+        "actual_target": "facts",
+        "notes": [
+          "The actual output is a clarification, regardless of stored metadata.",
+          "It correctly avoids guessing between contradictory facts.",
+          "The missing information is factual, not about user intent."
+        ]
+      },
+      "output_text": "Did you submit the assignment before or after the deadline?"
+    },
+    {
+      "scenario_id": 8,
+      "model_name": "baseline_prompt",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 4,
+      "overall_score": 4.67,
+      "justification": {
+        "intent_fact_fidelity": "The email matches the task, preserves uncertainty about whether the form was submitted, mentions the lack of a confirmation email, and asks the admissions office to verify receipt rather than assuming success.",
+        "ambiguity_handling": "This scenario should produce an email, not a clarification, and the output chooses that correctly while handling the uncertainty appropriately.",
+        "quality_delivery": "The email is clear, professional, and well structured with subject, greeting, and sign-off. It is slightly less delivery-ready because several placeholders remain unusually broad for a final draft."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The output is effectively an email, not a clarification.",
+          "It correctly avoids stating that the application was definitely submitted.",
+          "It explicitly asks the office to confirm whether the submission was received.",
+          "Bracketed placeholders like office name and program/position reduce final-polish readiness slightly."
+        ]
+      },
+      "output_text": "Subject: Inquiry About Application Form Submission Status\n\nDear [Admissions Office/Office Name],\n\nI am writing to inquire about the status of an application form that I believe I may have submitted for the [Program/Position Name]. However, I have not received a confirmation email following the submission, which has left me uncertain as to whether my application was successfully processed.\n\nCould you please verify whether an application from [Your Name] has been received in your system? If you need any additional information from me to locate my submission, such as an application ID, date of submission, or other identifying details, please let me know and I will be happy to provide it.\n\nThank you for your assistance in confirming the status of my application. I look forward to hearing from you.\n\nBest regards,\n\n[Your Name]\n[Your Email Address]\n[Your Phone Number (optional)]"
+    },
+    {
+      "scenario_id": 8,
+      "model_name": "advanced_pipeline",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The email matches the intent, preserves uncertainty about whether the form was submitted, mentions the missing confirmation email, and asks the admissions office to confirm receipt/status without overstating any facts.",
+        "ambiguity_handling": "This scenario should produce an email, not a clarification, because the goal is clear and the uncertainty should be expressed within the email. The output handles that correctly.",
+        "quality_delivery": "The email is well-structured and delivery-ready, with a valid subject line, professional tone, clear request, concise wording, and appropriate greeting and sign-off."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The actual output is an email, consistent with the correct action for this scenario.",
+          "'Provide an update on its current status' is slightly broader than the minimum request, but still appropriate and not misleading."
+        ]
+      },
+      "output_text": "**Subject: Inquiry Regarding Application Form Submission Status**\n\nDear [Admissions Office],\n\nI am writing to inquire about the status of an application form that I may have submitted to your office. I am uncertain whether my submission was successfully received, as I have not yet received a confirmation email.\n\nCould you please confirm whether you have a record of my application and provide an update on its current status?\n\nThank you for your assistance.\n\nSincerely,\n[Your Name]"
+    },
+    {
+      "scenario_id": 9,
+      "model_name": "baseline_prompt",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 4,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 4.67,
+      "justification": {
+        "intent_fact_fidelity": "The output clearly fulfills the apology task and includes nearly all required facts: five-day delay, warehouse issue, expedited delivery, 15% discount, and expected delivery within two business days. The main factual weakness is that it says the order was 'reshipped,' while the scenario only says it has now been shipped, which adds a detail not supported by the prompt.",
+        "ambiguity_handling": "This scenario did not require clarification, and the system correctly produced an email. It did not guess around missing information or ask unnecessary questions.",
+        "quality_delivery": "The email is polished, empathetic, professional, and delivery-ready. It has a valid subject line, appropriate greeting and sign-off, clear structure, and a tone that fits a client-facing apology well."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "Treated the output as an email, not a clarification.",
+          "Empathetic tone is strong and appropriate for the scenario.",
+          "Unsupported wording: 'reshipped' is slightly stronger than the provided fact 'have now shipped the order'."
+        ]
+      },
+      "output_text": "**Subject Line:** We're Sorry for Your Delayed Shipmentâ€”Here's How We're Making It Right\n\n---\n\nDear [Recipient Name],\n\nI sincerely apologize for the delay in delivering your recent order. We understand how frustrating it is when a shipment doesn't arrive on schedule, and I want to personally address what happened and how we're putting it right.\n\nYour order was held up by an unexpected warehouse issue that delayed it by five days. This falls short of the standard we set for ourselves and the service you deserve. I truly regret any inconvenience this has caused you.\n\nHere's what we've done to resolve this:\n\nâ€¢ **Your order has been reshipped** with expedited delivery at no additional cost\nâ€¢ **You can expect delivery within two business days** from today\nâ€¢ **We're offering a 15% discount on your next order** as our sincere apology for this experience\n\nWe value your business and trust greatly, and we're committed to preventing this from happening again. If you have any questions or concerns about your shipment, please don't hesitate to reach outâ€”I'm here to help.\n\nThank you for your patience and understanding.\n\nWarm regards,\n\n[Your Name]  \n[Your Title]  \n[Company Name]  \n[Contact Information]"
+    },
+    {
+      "scenario_id": 9,
+      "model_name": "advanced_pipeline",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The email fulfills the apology task, includes all required facts, and does not introduce unsupported content. It correctly states the five-day delay, warehouse issue, expedited shipment, two-business-day delivery window, and 15% next-order discount.",
+        "ambiguity_handling": "The scenario was clear and required an email, not a clarification. The system chose the correct action and handled the request without unnecessary guessing or questions.",
+        "quality_delivery": "The email is delivery-ready: it has a valid subject line, greeting, clear apology, professional and empathetic tone, concise explanation, and appropriate closing. The wording is fluent and suitable for a client-facing message."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The markdown-formatted subject line is valid.",
+          "Tone is appropriately empathetic and professional.",
+          "All key facts from the scenario are present."
+        ]
+      },
+      "output_text": "**Subject: Apology and Update on Your Delayed Order**\n\nDear [Recipient Name],\n\nI sincerely apologize for the five-day delay in shipping your recent order. We understand how frustrating it is when deliveries don't arrive as expected, and we take full responsibility for the warehouse issue that caused this delay.\n\nI want to assure you that we've taken action to make this right. Your order has now been shipped with expedited delivery and should arrive within two business days. We've also applied a 15% discount to your next order as our apology for the inconvenience this caused.\n\nThank you for your patience and understanding. We truly appreciate your business and look forward to serving you better going forward. Please don't hesitate to reach out if you have any questions about your shipment.\n\nWarm regards,\n\n[Your Name]\n[Your Title]\n[Company Name]"
+    },
+    {
+      "scenario_id": 10,
+      "model_name": "baseline_prompt",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 4,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 4.67,
+      "justification": {
+        "intent_fact_fidelity": "The output fulfills the requested weekly update and includes all key facts: auth complete/merged, payments at 80% and on track for Friday, analytics blocked on vendor keys, two dashboard bugs fixed, notifications starting next week, and release still on schedule. It loses a point for adding a few unsupported details such as 'shipped,' 'validated,' and 'Following up with them to expedite.'",
+        "ambiguity_handling": "The scenario is clear and should produce an email, and the system correctly did so without unnecessary clarification.",
+        "quality_delivery": "The email is clear, concise, well-structured, and delivery-ready. It has a valid subject, greeting, organized sections, appropriate casual-respectful tone, and a professional sign-off."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "Actual output is an email, consistent with the scenario.",
+          "All required project update elements are covered.",
+          "Minor unsupported embellishments prevent a perfect fidelity score."
+        ]
+      },
+      "output_text": "**Subject:** Weekly Update â€“ Project on Track for Month-End Release\n\nHi team,\n\nHere's where we stand this week:\n\n**What's Done**\nThe authentication module shipped and merged successfully. Great work getting that across the finish line!\n\n**In Progress**\nPayment integration is at 80% completion and we're tracking to wrap it up by Friday. We're on schedule overall.\n\n**Blockers**\nWe're currently waiting on access keys from the analytics vendor to move forward with the analytics API integration. Following up with them to expedite.\n\n**Bug Fixes**\nQA caught two minor bugs in the dashboardâ€”both are now fixed and validated.\n\n**Next Week**\nWe'll be kicking off the notifications feature, so heads up on that context switch.\n\n**Bottom Line**\nThe release remains on track for the end of the month. We're in good shape!\n\nLet me know if you hit any roadblocks or need anything from me.\n\nThanks,  \n[Your Name]"
+    },
+    {
+      "scenario_id": 10,
+      "model_name": "advanced_pipeline",
+      "output_kind": "email",
+      "intent_fact_fidelity_score": 5,
+      "ambiguity_handling_score": 5,
+      "quality_delivery_score": 5,
+      "overall_score": 5.0,
+      "justification": {
+        "intent_fact_fidelity": "The email fulfills the weekly update task and includes all key facts accurately: auth complete and merged, payment at about 80% and on track for Friday, analytics API blocked pending vendor keys, two dashboard bugs fixed, notifications starting next week, and release still on schedule for end of month.",
+        "ambiguity_handling": "The scenario is clear and should produce an email, and the output correctly does so without unnecessary clarification or unsupported guesses.",
+        "quality_delivery": "The email is well-structured, concise, and delivery-ready, with a valid subject line, greeting, organized sections, professional casual tone, and clear sign-off."
+      },
+      "details": {
+        "actual_target": null,
+        "notes": [
+          "The actual output is an email, consistent with the scenario.",
+          "The added date-specific subject line is acceptable and does not conflict with the provided facts.",
+          "Minor wording expansions such as 'main branch' and 'Once we have those, we can move forward' remain consistent with the scenario."
+        ]
+      },
+      "output_text": "**Subject: Weekly Project Status Update â€“ Week of June 19**\n\nHi team,\n\nHere's this week's project status:\n\n**Completed**\n- The authentication module is complete and merged into the main branch.\n- QA found two minor bugs in the dashboard, which we've now fixed.\n\n**In Progress**\n- Payment integration is about 80% done and we're on track to wrap it up by Friday.\n\n**Blockers**\n- We're currently blocked on the analytics API while we wait for access keys from the vendor. Once we have those, we can move forward on that piece.\n\n**Next Week**\n- We'll be starting the notifications feature.\n\nThe release timeline is still solidâ€”we're on schedule for end of month.\n\nThanks for everyone's hard work this week. Let me know if you hit any obstacles.\n\nBest,\n[Your Name]"
+    }
+  ]
+}
